@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Write a Song | Registration</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #f7f4ef;
+            color: #1a1a1a;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hero {
+            position: relative;
+            padding: 70px 20px 50px;
+            text-align: center;
+            overflow: visible;
+            background: #fff;
+            border-bottom: none;
+        }
+
+        .wave-divider {
+            position: relative;
+            z-index: 1;
+            margin: -15px 0;
+            line-height: 0;
+        }
+
+        .wave-divider svg {
+            display: block;
+            width: 100%;
+            height: 30px;
+        }
+
+        .vinyl {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #1a1a1a, #333, #1a1a1a, #333, #1a1a1a);
+            margin: 0 auto 28px;
+            position: relative;
+            animation: spin 8s linear infinite;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.12);
+        }
+
+        .vinyl::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #e63926;
+        }
+
+        .vinyl::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .hero h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2.6rem, 7vw, 4.2rem);
+            font-weight: 400;
+            font-style: italic;
+            line-height: 1.05;
+            margin-bottom: 14px;
+            letter-spacing: -1px;
+            color: #1a1a1a;
+        }
+
+        .hero h1 span {
+            color: #e63926;
+        }
+
+        .hero .subtitle {
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #999;
+            margin-bottom: 28px;
+        }
+
+        .hero .event-details {
+            display: inline-flex;
+            gap: 20px;
+            background: #f7f4ef;
+            border: 1px solid #e8e4dc;
+            border-radius: 100px;
+            padding: 12px 28px;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            color: #555;
+        }
+
+        .hero .event-details strong {
+            color: #1a1a1a;
+        }
+
+        .hero .event-details .divider {
+            color: #e63926;
+        }
+
+        .container {
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        .form-section {
+            background: #fff;
+            border: 1px solid #e8e4dc;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 16px;
+        }
+
+        .form-section h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.4rem;
+            font-weight: 400;
+            margin-bottom: 24px;
+            color: #1a1a1a;
+        }
+
+        label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #e0dbd3;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Space Grotesk', sans-serif;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            margin-bottom: 16px;
+            background: #faf8f5;
+            color: #1a1a1a;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #c0b9ad;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #e63926;
+            box-shadow: 0 0 0 3px rgba(230,57,38,0.08);
+            background: #fff;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .tier-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tier-option {
+            position: relative;
+        }
+
+        .tier-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .tier-option label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 22px;
+            border: 1px solid #e8e4dc;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 0;
+            text-transform: none;
+            letter-spacing: 0;
+            font-size: 1rem;
+            background: #faf8f5;
+        }
+
+        .tier-option label:hover {
+            border-color: #d4cfc6;
+            background: #fff;
+        }
+
+        .tier-option input[type="radio"]:checked + label {
+            border-color: #e63926;
+            background: #fef7f6;
+            box-shadow: 0 0 0 3px rgba(230,57,38,0.08);
+        }
+
+        .tier-name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #1a1a1a;
+        }
+
+        .tier-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #e63926;
+            font-family: 'Instrument Serif', serif;
+        }
+
+        .tier-desc {
+            font-size: 0.75rem;
+            color: #aaa;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        /* GDPR */
+        .gdpr-section {
+            background: #fff;
+            border: 1px solid #e8e4dc;
+            border-radius: 16px;
+            padding: 24px 32px;
+            margin-bottom: 16px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .checkbox-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .checkbox-row input[type="checkbox"] {
+            margin-top: 3px;
+            width: 18px;
+            height: 18px;
+            accent-color: #e63926;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .checkbox-row span {
+            font-size: 0.82rem;
+            color: #777;
+            line-height: 1.5;
+        }
+
+        .checkbox-row a {
+            color: #e63926;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: #e63926;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+
+        .submit-btn:hover {
+            background: #d4321f;
+            box-shadow: 0 4px 20px rgba(230,57,38,0.25);
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            background: #d4cfc6;
+            color: #fff;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .confirmation {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .confirmation.active {
+            display: block;
+        }
+
+        .confirmation h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .confirmation p {
+            color: #777;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .confirmation p strong {
+            color: #1a1a1a;
+        }
+
+        .paypal-btn {
+            display: inline-block;
+            padding: 18px 48px;
+            background: #0070ba;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+            cursor: pointer;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+
+        .paypal-btn:hover {
+            background: #005c96;
+            box-shadow: 0 4px 20px rgba(0,112,186,0.25);
+            transform: translateY(-1px);
+        }
+
+        .form-container.hidden {
+            display: none;
+        }
+
+        .note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #b5aea3;
+            margin-top: 16px;
+            line-height: 1.6;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spinBtn 0.8s linear infinite;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        @keyframes spinBtn {
+            to { transform: rotate(360deg); }
+        }
+
+        .error-msg {
+            background: #fef7f6;
+            border: 1px solid rgba(230,57,38,0.2);
+            color: #c9301f;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        @media (max-width: 480px) {
+            .form-section, .gdpr-section { padding: 22px 18px; }
+            .hero { padding: 50px 16px 36px; }
+            .hero .event-details {
+                flex-direction: column;
+                gap: 4px;
+                border-radius: 16px;
+                padding: 12px 22px;
+            }
+            .hero .event-details .divider { display: none; }
+            .container { padding: 24px 16px 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <div class="vinyl"></div>
+        <h1>How to Write<br><span>a Song</span></h1>
+        <div class="subtitle">In one day &middot; No theory required</div>
+        <div class="event-details">
+            <strong>12 July 2026</strong>
+            <span class="divider">/</span>
+            <span>From 12:00 PM</span>
+            <span class="divider">/</span>
+            <span>Heidelberg Bahnstadt</span>
+        </div>
+    </div>
+
+    <div class="wave-divider">
+        <svg viewBox="0 0 1200 30" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 15 Q75 0 150 15 Q225 30 300 15 Q375 0 450 15 Q525 30 600 15 Q675 0 750 15 Q825 30 900 15 Q975 0 1050 15 Q1125 30 1200 15" fill="none" stroke="#e63926" stroke-width="3"/>
+        </svg>
+    </div>
+
+    <div class="container">
+        <div class="form-container" id="formContainer">
+            <form id="registrationForm">
+                <div class="form-section">
+                    <h2>Your details</h2>
+                    <div class="error-msg" id="errorMsg"></div>
+
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="Your name">
+
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="you@example.com">
+
+                    <label for="phone">Phone</label>
+                    <input type="text" id="phone" name="phone" placeholder="+49 ...">
+
+                    <label for="experience">Musical experience</label>
+                    <textarea id="experience" name="experience" placeholder="Any instruments you play, singing experience, or just say hi..."></textarea>
+                </div>
+
+                <div class="form-section">
+                    <h2>Choose your tier</h2>
+                    <div class="tier-options">
+                        <div class="tier-option">
+                            <input type="radio" id="student" name="tier" value="15" required>
+                            <label for="student">
+                                <div>
+                                    <div class="tier-name">Student</div>
+                                    <div class="tier-desc">Valid student ID required at entry</div>
+                                </div>
+                                <div class="tier-price">&euro;15</div>
+                            </label>
+                        </div>
+                        <div class="tier-option">
+                            <input type="radio" id="regular" name="tier" value="20">
+                            <label for="regular">
+                                <div>
+                                    <div class="tier-name">Regular</div>
+                                    <div class="tier-desc">Standard admission</div>
+                                </div>
+                                <div class="tier-price">&euro;20</div>
+                            </label>
+                        </div>
+                        <div class="tier-option">
+                            <input type="radio" id="supporter" name="tier" value="35">
+                            <label for="supporter">
+                                <div>
+                                    <div class="tier-name">Supporter</div>
+                                    <div class="tier-desc">Support the workshop &amp; future events</div>
+                                </div>
+                                <div class="tier-price">&euro;35</div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gdpr-section">
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="gdprConsent" required>
+                        <span>I agree to the processing of my personal data for the purpose of registering for this event. <a href="#privacy">Privacy Policy</a> *</span>
+                    </div>
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="marketingConsent">
+                        <span>I'd like to receive updates about this and future songwriting workshops via email. You can unsubscribe at any time.</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">Register &amp; Pay</button>
+                <div class="note">You'll be redirected to PayPal to complete payment.</div>
+            </form>
+        </div>
+
+        <div class="confirmation" id="confirmation">
+            <div class="vinyl" style="width:80px;height:80px;margin-bottom:24px;"></div>
+            <h2>You're almost in!</h2>
+            <p>
+                Thanks <strong id="confName"></strong>! We've sent a confirmation to <strong id="confEmail"></strong> with all the details.<br><br>
+                Complete your payment below to secure your spot.
+            </p>
+            <a id="paypalLink" class="paypal-btn" href="#" target="_blank">Pay with PayPal</a>
+            <div class="note" style="margin-top: 24px;">
+                Include your <strong style="color:#777;">full name</strong> in the PayPal payment note.
+            </div>
+        </div>
+    </div>
+
+    <div id="privacy" style="max-width:540px;margin:0 auto;padding:0 20px 60px;">
+        <div class="gdpr-section" style="font-size:0.8rem;color:#999;line-height:1.7;">
+            <h2 style="font-family:'Instrument Serif',serif;font-size:1.1rem;font-weight:400;margin-bottom:12px;color:#1a1a1a;">Privacy Policy</h2>
+            <p>Your personal data (name, email, phone, musical experience) is collected solely for the purpose of managing your registration for the &ldquo;How to Write a Song&rdquo; workshop. Your data is stored securely and will not be shared with third parties.</p>
+            <br>
+            <p>If you opted in to marketing communications, your email will be used to inform you about future workshops. You can withdraw consent at any time by emailing <strong style="color:#555;">hello@tembeh.world</strong>.</p>
+            <br>
+            <p>In accordance with the GDPR (EU 2016/679), you have the right to access, rectify, or delete your data at any time. Contact: hello@tembeh.world</p>
+        </div>
+    </div>
+
+    <script>
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2BS-xJH-R3G3u_6YEYdmY1ScwsM-ir3PSEH0vYkbluQXKC5qpRg5fFpc9FhEOfFg/exec';
+
+        const form = document.getElementById('registrationForm');
+        const formContainer = document.getElementById('formContainer');
+        const confirmation = document.getElementById('confirmation');
+        const submitBtn = document.getElementById('submitBtn');
+        const errorMsg = document.getElementById('errorMsg');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const experience = document.getElementById('experience').value.trim();
+            const tier = document.querySelector('input[name="tier"]:checked');
+            const gdprConsent = document.getElementById('gdprConsent').checked;
+            const marketingConsent = document.getElementById('marketingConsent').checked;
+
+            if (!name || !email || !tier || !gdprConsent) {
+                errorMsg.textContent = 'Please fill in all required fields and accept the privacy policy.';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            const amount = tier.value;
+            const tierName = tier.id.charAt(0).toUpperCase() + tier.id.slice(1);
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner"></span> Registering...';
+            errorMsg.style.display = 'none';
+
+            try {
+                await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({
+                        name: name,
+                        email: email,
+                        phone: phone,
+                        experience: experience,
+                        tier: tierName,
+                        amount: amount,
+                        gdprConsent: gdprConsent ? 'Yes' : 'No',
+                        marketingConsent: marketingConsent ? 'Yes' : 'No'
+                    })
+                });
+            } catch (err) {
+                // no-cors requests still go through
+            }
+
+            const paypalEmail = 'hello@tembeh.world';
+            const itemName = encodeURIComponent('Songwriting Workshop - ' + tierName + ' Ticket');
+            const paypalURL = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=' + encodeURIComponent(paypalEmail) + '&amount=' + amount + '&currency_code=EUR&item_name=' + itemName + '&no_shipping=1';
+
+            document.getElementById('confName').textContent = name;
+            document.getElementById('confEmail').textContent = email;
+            document.getElementById('paypalLink').href = paypalURL;
+
+            formContainer.classList.add('hidden');
+            confirmation.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
